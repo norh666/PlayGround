@@ -1,7 +1,7 @@
 fc8a56933c4b1c8d796fdb8f7a9f9475
-::res://::1798797145
+::res://::1798797898
 Agents.md::TextFile::-1::1798795004::0::1::::<><>::
-export_presets.cfg::TextFile::-1::1798797143::0::1::::<><>::
+export_presets.cfg::TextFile::-1::1798797858::0::1::::<><>::
 icon.svg::CompressedTexture2D::735716316813060096::1798795367::1798796638::1::::<><>::
 README.md::TextFile::-1::1798794977::0::1::::<><>::
 ::res://assets/::1798795231
@@ -21,6 +21,10 @@ game.json::JSON::-1::1798795339::0::1::::<><>::
 shop.json::JSON::-1::1798795339::0::1::::<><>::
 spells.json::JSON::-1::1798795356::0::1::::<><>::
 tips.json::JSON::-1::1798795356::0::1::::<><>::
+::res://dist/::1798797945
+index.apple-touch-icon.png::CompressedTexture2D::9135211051736737932::1798797907::1798797945::1::::<><>::
+index.icon.png::CompressedTexture2D::250522017116488665::1798797907::1798797945::1::::<><>::
+index.png::CompressedTexture2D::4741525758437314246::1798797907::1798797945::1::::<><>::
 ::res://docs/::1798795231
 ::res://scenes/::1798796630
 astral_background.tscn::PackedScene::-1::1798795492::0::1::::<><>::res://scripts/ui/astral_background.gd
