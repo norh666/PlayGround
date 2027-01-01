@@ -402,7 +402,7 @@ func _make_music(boss: bool) -> AudioStreamWAV:
 		var bass_f := _midi(float(roots[bar]))
 		var bass_pulse := exp(-fmod(t, beat / 2.0) * 5.0)
 		var bp := TAU * bass_f * t
-		var bass_wave := sin(bp) + (0.32 * (2.0 * (bp / TAU - floor(bp / TAU + 0.5))) if boss else 0.18 * sin(bp * 2.0))
+		var bass_wave: float = sin(bp) + (0.32 * (2.0 * (bp / TAU - floor(bp / TAU + 0.5))) if boss else 0.18 * sin(bp * 2.0))
 		s += bass_wave * (0.24 + 0.14 * bass_pulse) * 0.72
 		# Ударные: мягкая бочка на каждой доле, хэт на восьмых.
 		var kick_phase := fmod(t, beat)

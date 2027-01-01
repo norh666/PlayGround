@@ -112,7 +112,7 @@ func _draw() -> void:
 			DK.line(self, sig + dv * 60.0, sig + dv * 78.0, Color(main_col.r, main_col.g, main_col.b, 0.22 * a), 2.0)
 	draw_circle(sig, 48.0, Color(main_col.r, main_col.g, main_col.b, 0.10 * a))
 	draw_arc(sig, 45.0, 0.0, TAU, 36, Color(main_col.r, main_col.g, main_col.b, 0.75 * a), 3.0, true)
-	draw_arc(sig, 37.0, -t * 0.8, -t * 0.8 + PI * 1.3, 22, Color(main_col.r.lerp(Color.WHITE, 0.4), 0.75 * a), 2.0, true)
+	draw_arc(sig, 37.0, -t * 0.8, -t * 0.8 + PI * 1.3, 22, Color(lerpf(main_col.r, Color.WHITE.r, 0.4), lerpf(main_col.g, Color.WHITE.g, 0.4), lerpf(main_col.b, Color.WHITE.b, 0.4), 0.75 * a), 2.0, true)
 	DK.draw_icon(self, "trophy" if victory else "skull", sig, 48.0, main_col)
 
 	# Заголовок.
@@ -123,7 +123,7 @@ func _draw() -> void:
 	DK.text_center(self, sub, W * 0.5, pr.position.y + 226.0, 19, Color(DK.C_MUTED.r, DK.C_MUTED.g, DK.C_MUTED.b, a), DK.FONT_REG)
 	var char_name := str(stats.get("character_name", ""))
 	var diff_name := str(stats.get("difficulty_name", ""))
-	DK.text_center(self, "%s  ·  %s" % [char_name, diff_name], W * 0.5, pr.position.y + 262.0, 17, Color(main_col.r.lerp(Color.WHITE, 0.3), 0.95 * a), DK.FONT_BOLD)
+	DK.text_center(self, "%s  ·  %s" % [char_name, diff_name], W * 0.5, pr.position.y + 262.0, 17, Color(lerpf(main_col.r, Color.WHITE.r, 0.3), lerpf(main_col.g, Color.WHITE.g, 0.3), lerpf(main_col.b, Color.WHITE.b, 0.3), 0.95 * a), DK.FONT_BOLD)
 
 	# Статистика 2×2.
 	var boxes := [

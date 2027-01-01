@@ -167,20 +167,20 @@ func _draw_card(i: int, card: Dictionary) -> void:
 	var icon_center := r.position + Vector2(88.0, 100.0)
 	DK.icon_badge(self, icon_center, 104.0, col, str(card.get("icon", "star")), Color(0.05, 0.032, 0.13, dim), 0.85 * dim, 24)
 	if is_hover:
-		DK.arc(self, icon_center, 60.0, t * 1.8, t * 1.8 + PI * 0.7, 18, Color(col.r, col.g, col.b, 0.65), 2.4, true)
-		DK.arc(self, icon_center, 60.0, t * 1.8 + PI, t * 1.8 + PI * 1.65, 16, Color(col.r, col.g, col.b, 0.45), 2.0, true)
+		DK.arc(self, icon_center, 60.0, t * 1.8, t * 1.8 + PI * 0.7, Color(col.r, col.g, col.b, 0.65), 2.4, 18)
+		DK.arc(self, icon_center, 60.0, t * 1.8 + PI, t * 1.8 + PI * 1.65, Color(col.r, col.g, col.b, 0.45), 2.0, 16)
 	# Тип карты (чип справа сверху).
 	var tag := str(card.get("tag", "ЧАРЫ"))
 	var tag_w := DK.text_width(tag, 13, DK.FONT_BLACK) + 22.0
 	var tag_rect := Rect2(r.end.x - tag_w - 18.0, r.position.y + 16.0, tag_w, 26.0)
 	DK.panel(self, tag_rect, Color(col.r, col.g, col.b, 0.16 * dim), Color(col.r, col.g, col.b, 0.55 * dim), 13, 1)
-	DK.text_center(self, tag, tag_rect.position.x + tag_w * 0.5, tag_rect.position.y + 18.0, 13, Color(col.r.lerp(Color.WHITE, 0.35), dim), DK.FONT_BLACK)
+	DK.text_center(self, tag, tag_rect.position.x + tag_w * 0.5, tag_rect.position.y + 18.0, 13, Color(lerpf(col.r, Color.WHITE.r, 0.35), lerpf(col.g, Color.WHITE.g, 0.35), lerpf(col.b, Color.WHITE.b, 0.35), dim), DK.FONT_BLACK)
 	# Название.
 	var tx := r.position.x + 162.0
 	DK.text(self, str(card.get("name", "")), Vector2(tx, r.position.y + 62.0), 27, Color(DK.C_TEXT.r, DK.C_TEXT.g, DK.C_TEXT.b, dim), DK.FONT_BLACK)
 	# Уровень.
 	var lvl_text := str(card.get("level_text", ""))
-	DK.text(self, lvl_text, Vector2(tx, r.position.y + 90.0), 17, Color(col.r.lerp(Color.WHITE, 0.3), dim), DK.FONT_BOLD)
+	DK.text(self, lvl_text, Vector2(tx, r.position.y + 90.0), 17, Color(lerpf(col.r, Color.WHITE.r, 0.3), lerpf(col.g, Color.WHITE.g, 0.3), lerpf(col.b, Color.WHITE.b, 0.3), dim), DK.FONT_BOLD)
 	# Описание следующего уровня.
 	var desc := str(card.get("desc", ""))
 	DK.paragraph(self, desc, Vector2(tx, r.position.y + 104.0), r.end.x - tx - 22.0, 18, Color(DK.C_TEXT.r, DK.C_TEXT.g, DK.C_TEXT.b, 0.94 * dim), DK.FONT_BOLD, 4.0)

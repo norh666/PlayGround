@@ -323,7 +323,7 @@ func _draw_banners() -> void:
 	var rect := Rect2(W * 0.5 - w * 0.5, y, w, h)
 	DK.panel(self, rect, Color(0.055, 0.03, 0.14, 0.93 * a), Color(col.r, col.g, col.b, 0.8 * a), 16, 2, 14, Color(col.r, col.g, col.b, 0.22 * a))
 	draw_rect(Rect2(rect.position.x + 14.0, rect.position.y + 12.0, 4.0, h - 24.0), Color(col.r, col.g, col.b, a))
-	DK.text_center(self, str(b["title"]), W * 0.5 + 4.0, y + 30.0, 23, Color(col.r.lerp(Color.WHITE, 0.55), a), DK.FONT_BLACK)
+	DK.text_center(self, str(b["title"]), W * 0.5 + 4.0, y + 30.0, 23, Color(lerpf(col.r, Color.WHITE.r, 0.55), lerpf(col.g, Color.WHITE.g, 0.55), lerpf(col.b, Color.WHITE.b, 0.55), a), DK.FONT_BLACK)
 	if has_sub:
 		DK.text_center(self, str(b["sub"]), W * 0.5 + 4.0, y + 50.0, 15, Color(DK.C_MUTED.r, DK.C_MUTED.g, DK.C_MUTED.b, a), DK.FONT_REG)
 
@@ -376,10 +376,10 @@ func _draw_dash_button() -> void:
 	# Кольцо кулдауна.
 	if not ready:
 		var frac := clampf(cd_left / cd_total, 0.0, 1.0)
-		DK.arc(self, center, DASH_RADIUS - 5.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - frac), 40, DK.C_CYAN, 5.0, true)
+		DK.arc(self, center, DASH_RADIUS - 5.0, -PI * 0.5, -PI * 0.5 + TAU * (1.0 - frac), DK.C_CYAN, 5.0, 40)
 		DK.text_center(self, "%.1f" % cd_left, center.x, center.y + 27.0, 18, DK.C_TEXT, DK.FONT_BLACK)
 	else:
-		DK.arc(self, center, DASH_RADIUS - 5.0, -PI * 0.5, -PI * 0.5 + TAU, 40, Color(DK.C_CYAN.r, DK.C_CYAN.g, DK.C_CYAN.b, 0.45 + 0.25 * pulse), 2.2, true)
+		DK.arc(self, center, DASH_RADIUS - 5.0, -PI * 0.5, -PI * 0.5 + TAU, Color(DK.C_CYAN.r, DK.C_CYAN.g, DK.C_CYAN.b, 0.45 + 0.25 * pulse), 2.2, 40)
 		DK.text_center(self, "ГОТОВ", center.x, center.y + 31.0, 13, DK.C_CYAN, DK.FONT_BLACK)
 	var hint := "SPACE" if not touch_device else "РЫВОК"
 	DK.text_center(self, hint, center.x, center.y + 86.0, 13, Color(0.72, 0.67, 0.9, 0.75), DK.FONT_BOLD)
@@ -401,15 +401,15 @@ func _draw_boss_indicator() -> void:
 		draw_line(Vector2(bx + w * k / 4.0, by + 2.0), Vector2(bx + w * k / 4.0, by + 16.0), Color(0.05, 0.02, 0.1, 0.35), 1.5)
 	DK.text_center(self, "%d / %d" % [int(ceil(boss.hp)), int(round(boss.max_hp))], W * 0.5, by + 14.0, 12, Color(1, 1, 1, 0.9), DK.FONT_BOLD)
 	# Стрелка-индикатор, если босс за экраном.
-	var rel := boss.position - game.player.position
-	var screen_pos := Vector2(W * 0.5, H * 0.5) + rel
+	var rel: Vector2 = boss.position - game.player.position
+	var screen_pos: Vector2 = Vector2(W * 0.5, H * 0.5) + rel
 	var margin_x := 54.0
 	var top_m := 238.0
 	var bottom_m := 1060.0
-	var inside := screen_pos.x >= margin_x and screen_pos.x <= W - margin_x and screen_pos.y >= top_m and screen_pos.y <= bottom_m
+	var inside: bool = screen_pos.x >= margin_x and screen_pos.x <= W - margin_x and screen_pos.y >= top_m and screen_pos.y <= bottom_m
 	if inside:
 		return
-	var dir := (screen_pos - Vector2(W * 0.5, H * 0.5)).normalized()
+	var dir: Vector2 = (screen_pos - Vector2(W * 0.5, H * 0.5)).normalized()
 	# Пересечение луча из центра с прямоугольником безопасной зоны.
 	var cx := W * 0.5
 	var cy := H * 0.5
@@ -422,14 +422,14 @@ func _draw_boss_indicator() -> void:
 		var by_edge := bottom_m if dir.y > 0.0 else top_m
 		ty = (by_edge - cy) / dir.y
 	var tt := minf(tx, ty)
-	var p := Vector2(cx, cy) + dir * tt
+	var p: Vector2 = Vector2(cx, cy) + dir * tt
 	var pulse := 0.6 + 0.4 * sin(_t * 6.0)
 	var col := Color("#ff6fe0")
 	DK.draw_icon(self, "boss", p - dir * 8.0, 40.0 + pulse * 4.0, col)
 	# Треугольник-указатель.
-	var perp := Vector2(-dir.y, dir.x)
-	var tip := p + dir * 30.0
-	var base := p + dir * 12.0
+	var perp: Vector2 = Vector2(-dir.y, dir.x)
+	var tip: Vector2 = p + dir * 30.0
+	var base: Vector2 = p + dir * 12.0
 	DK.poly(self, PackedVector2Array([tip, base + perp * 13.0, base - perp * 13.0]), Color(col.r, col.g, col.b, 0.95))
 	DK.poly(self, PackedVector2Array([tip + dir * 6.0, base + dir * 7.0 + perp * 7.0, base + dir * 7.0 - perp * 7.0]), Color(1, 1, 1, 0.9))
 	# Дистанция.

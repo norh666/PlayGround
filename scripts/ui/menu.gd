@@ -142,9 +142,8 @@ func _on_action(action: String, data: Variant = null) -> void:
 			mode = "main"
 			AudioManager.play("ui_click")
 		"mute":
-			var muted := AudioManager.toggle_muted()
+			AudioManager.toggle_muted()
 			AudioManager.play("ui_click")
-			_ = muted
 		"buy":
 			_buy_upgrade(str(data))
 
@@ -250,7 +249,7 @@ func _draw_main(slide: float, intro: float) -> void:
 	var diff_cfg: Dictionary = GameData.difficulties[selected_diff]
 	var dcol := Color(str(diff_cfg.get("color", "#4de8ff")))
 	DK.text(self, "СЛОЖНОСТЬ", Vector2(44, 694.0), 14, DK.C_CYAN, DK.FONT_BLACK)
-	DK.text_right(self, str(diff_cfg.get("name", "")).to_upper(), 676.0, 694.0, 14, Color(dcol.r.lerp(Color.WHITE, 0.3), 1.0), DK.FONT_BLACK)
+	DK.text_right(self, str(diff_cfg.get("name", "")).to_upper(), 676.0, 694.0, 14, Color(lerpf(dcol.r, Color.WHITE.r, 0.3), lerpf(dcol.g, Color.WHITE.g, 0.3), lerpf(dcol.b, Color.WHITE.b, 0.3), 1.0), DK.FONT_BLACK)
 	var seg_w := (DIFF_RECT.size.x - 16.0) / 3.0
 	for i in GameData.difficulties.size():
 		var cfg: Dictionary = GameData.difficulties[i]
@@ -260,7 +259,7 @@ func _draw_main(slide: float, intro: float) -> void:
 		var hov := _is_hover("diff:%d" % i)
 		var bg := Color(col.r, col.g, col.b, 0.26 if sel else (0.12 if hov else 0.055))
 		DK.panel(self, r, bg, Color(col.r, col.g, col.b, 0.95 if sel else 0.3), 16, 2 if sel else 1, 10 if sel else 0, Color(col.r, col.g, col.b, 0.3))
-		DK.text_center(self, str(cfg.get("short", cfg.get("name", ""))), r.position.x + seg_w * 0.5, r.position.y + 32.0, 19, Color(col.r.lerp(Color.WHITE, 0.55), 1.0) if sel else DK.C_MUTED, DK.FONT_BLACK if sel else DK.FONT_BOLD)
+		DK.text_center(self, str(cfg.get("short", cfg.get("name", ""))), r.position.x + seg_w * 0.5, r.position.y + 32.0, 19, Color(lerpf(col.r, Color.WHITE.r, 0.55), lerpf(col.g, Color.WHITE.g, 0.55), lerpf(col.b, Color.WHITE.b, 0.55), 1.0) if sel else DK.C_MUTED, DK.FONT_BLACK if sel else DK.FONT_BOLD)
 		_btn(r, "diff", i, "diff:%d" % i)
 	DK.text_center(self, str(diff_cfg.get("desc", "")), W * 0.5, 780.0, 14, DK.C_MUTED, DK.FONT_REG)
 
@@ -341,7 +340,7 @@ func _draw_char_card(i: int, cfg: Dictionary, intro: float) -> void:
 	if sel:
 		var pill := Rect2(rr.position.x + 52.0, rr.position.y + 12.0, 100.0, 24.0)
 		DK.panel(self, pill, Color(col.r, col.g, col.b, 0.22), Color(col.r, col.g, col.b, 0.7), 12, 1)
-		DK.text_center(self, "ВЫБРАН", rr.position.x + 102.0, rr.position.y + 29.0, 11, Color(col.r.lerp(Color.WHITE, 0.45), 1.0), DK.FONT_BLACK)
+		DK.text_center(self, "ВЫБРАН", rr.position.x + 102.0, rr.position.y + 29.0, 11, Color(lerpf(col.r, Color.WHITE.r, 0.45), lerpf(col.g, Color.WHITE.g, 0.45), lerpf(col.b, Color.WHITE.b, 0.45), 1.0), DK.FONT_BLACK)
 	else:
 		DK.text_center(self, "0%d" % (i + 1), rr.position.x + 102.0, rr.position.y + 29.0, 12, Color(0.58, 0.54, 0.76, 0.6), DK.FONT_BOLD)
 	# Портрет.
@@ -353,7 +352,7 @@ func _draw_char_card(i: int, cfg: Dictionary, intro: float) -> void:
 	HeroArt.draw_hero(self, str(cfg.get("id", "astra")), t, false, 1.0, 1.72, false)
 	# Имя и титул.
 	DK.text_center(self, str(cfg.get("name", "")), rr.position.x + CARD_W * 0.5, rr.position.y + 242.0, 27, Color(DK.C_TEXT.r, DK.C_TEXT.g, DK.C_TEXT.b, eased), DK.FONT_BLACK)
-	DK.text_center(self, str(cfg.get("title", "")), rr.position.x + CARD_W * 0.5, rr.position.y + 262.0, 13, Color(col.r.lerp(Color.WHITE, 0.25), 0.9 * eased), DK.FONT_BOLD)
+	DK.text_center(self, str(cfg.get("title", "")), rr.position.x + CARD_W * 0.5, rr.position.y + 262.0, 13, Color(lerpf(col.r, Color.WHITE.r, 0.25), lerpf(col.g, Color.WHITE.g, 0.25), lerpf(col.b, Color.WHITE.b, 0.25), 0.9 * eased), DK.FONT_BOLD)
 	draw_line(Vector2(rr.position.x + 18.0, rr.position.y + 274.0), Vector2(rr.end.x - 18.0, rr.position.y + 274.0), Color(col.r, col.g, col.b, 0.22 * eased), 1.2, true)
 	# Характеристики.
 	var hp := int(round(float(cfg.get("hp", 100.0))))
@@ -442,7 +441,7 @@ func _draw_shop_row(rect: Rect2, cfg: Dictionary, a: float) -> void:
 	var next_bonus := float(cfg.get("per_rank", 0.0)) * float(mini(lvl + 1, max_rank))
 	var is_pct := str(cfg.get("icon", "")) != "heart"
 	var cur_txt := ("+%d%%" % int(round(cur_bonus * 100.0))) if is_pct else ("+%d HP" % int(round(cur_bonus)))
-	DK.text(self, "Сейчас: " + cur_txt, rect.position + Vector2(102.0, 154.0), 13, Color(col.r.lerp(Color.WHITE, 0.25), 0.9), DK.FONT_BOLD)
+	DK.text(self, "Сейчас: " + cur_txt, rect.position + Vector2(102.0, 154.0), 13, Color(lerpf(col.r, Color.WHITE.r, 0.25), lerpf(col.g, Color.WHITE.g, 0.25), lerpf(col.b, Color.WHITE.b, 0.25), 0.9), DK.FONT_BOLD)
 	# Кнопка покупки.
 	var buy_rect := Rect2(rect.end.x - 186.0, rect.position.y + 90.0, 168.0, 58.0)
 	var hov := _is_hover("buy:" + id) and can_buy

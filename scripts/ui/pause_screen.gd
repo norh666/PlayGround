@@ -195,4 +195,4 @@ func _draw_build_row(rect: Rect2, cfg: Dictionary, lvl: int, max_lvl: int, sub: 
 		else:
 			draw_circle(Vector2(px, py), 4.5, Color(1, 1, 1, 0.12))
 	var lvl_txt := "Ур.%d" % lvl
-	DK.text_right(self, lvl_txt, right_x - (max_lvl - 1) * 15.0 - 12.0, rect.position.y + rect.size.y * 0.5 + 5.0, 14, Color(col.r.lerp(Color.WHITE, 0.35), 0.9), DK.FONT_BOLD)
+	DK.text_right(self, lvl_txt, right_x - (max_lvl - 1) * 15.0 - 12.0, rect.position.y + rect.size.y * 0.5 + 5.0, 14, Color(lerpf(col.r, Color.WHITE.r, 0.35), 0.9), DK.FONT_BOLD)
