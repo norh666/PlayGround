@@ -1,0 +1,81 @@
+{
+  "artifacts": [
+    {
+      "id": "swift",
+      "name": "Крылья ветра",
+      "icon": "speed",
+      "color": "#4de8ff",
+      "stat": "speed_pct",
+      "per_level": 0.06,
+      "unit": "percent",
+      "desc": "Скорость передвижения +6% за уровень.",
+      "max_level": 5
+    },
+    {
+      "id": "vitality",
+      "name": "Сердце бездны",
+      "icon": "heart",
+      "color": "#ff5d8f",
+      "stat": "max_hp_flat",
+      "per_level": 20.0,
+      "unit": "flat",
+      "desc": "Максимальное HP +20 за уровень. Текущее HP тоже растёт.",
+      "max_level": 5
+    },
+    {
+      "id": "magnet",
+      "name": "Звёздный магнит",
+      "icon": "magnet",
+      "color": "#ffd45c",
+      "stat": "pickup_pct",
+      "per_level": 0.35,
+      "unit": "percent",
+      "desc": "Радиус подбора кристаллов +35% за уровень.",
+      "max_level": 5
+    },
+    {
+      "id": "focus",
+      "name": "Осколок времени",
+      "icon": "cooldown",
+      "color": "#a978ff",
+      "stat": "cooldown_pct",
+      "per_level": 0.06,
+      "unit": "cooldown",
+      "desc": "Перезарядка всех чар −6% за уровень.",
+      "max_level": 5
+    },
+    {
+      "id": "wrath",
+      "name": "Злобный осколок",
+      "icon": "damage",
+      "color": "#ff8a4d",
+      "stat": "damage_pct",
+      "per_level": 0.08,
+      "unit": "percent",
+      "desc": "Весь наносимый урон +8% за уровень.",
+      "max_level": 5
+    },
+    {
+      "id": "regen",
+      "name": "Слёзы туманности",
+      "icon": "regen",
+      "color": "#5cf2b6",
+      "stat": "regen_flat",
+      "per_level": 0.6,
+      "unit": "flat",
+      "desc": "Восстановление 0.6 HP в секунду за уровень.",
+      "max_level": 5
+    },
+    {
+      "id": "wisdom",
+      "name": "Венец знаний",
+      "icon": "xp",
+      "color": "#7fb8ff",
+      "stat": "xp_pct",
+      "per_level": 0.10,
+      "unit": "percent",
+      "desc": "Получаемый опыт +10% за уровень.",
+      "max_level": 5
+    }
+  ]
+}
